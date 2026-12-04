@@ -7,6 +7,7 @@
 - 复用 Project1 的 React/Electron 双端基础。PWA 优先横屏，全窗口背景与立绘，底部一体半透明阅读层；隐藏界面暂停且恢复不推进。
 - 美术是内置图像生成工具制作的原创二维资源。原图、最终提示词、授权说明与 SHA-256 留档。编码转换保留 alpha，禁止滤镜冒充表情。
 - docs/production/SHARED-VN.md 与 scripts/vn-contract.mjs 是三项目共用契约，更新时记录版本与哈希。引擎与人物素材不跨项目强行统一。
+- 使用 Node.js 24 和 `npm ci` 安装锁定依赖。开发与浏览器测试步骤见 `README.md`，完整双端验证见 `.github/workflows/build.yml`。
 - 遍历全部路线并验证重放、非法存档、离线重开、横竖屏旋转。Windows 源码与实际包分别验收；未执行不记成功。
 - 只维护 main，保留远端改动，不 force push。先验证再提交。保留真实断点和可复用经验。
 

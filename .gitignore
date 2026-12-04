@@ -2,6 +2,7 @@ node_modules/
 .reuse-kit/
 dist/
 release/
+/reports/
 test-results/
 tmp/
 playwright-report/
@@ -11,3 +12,4 @@ playwright-report/
 .env.*
 !.env.example
 __pycache__/
+*.py[cod]

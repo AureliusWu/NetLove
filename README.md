@@ -22,15 +22,23 @@
 
 ## 开发与验证
 
+使用 Node.js 24，运行 `npm ci` 从 `package-lock.json` 安装依赖。
+
 ```bash
 npm ci
 npm run dev
+```
+
+运行单元测试、构建和浏览器回归。
+
+```bash
 npm test
 npm run build
+npx playwright install chromium
 npm run test:e2e
 ```
 
-Windows：`npm run desktop:win`。
+Windows 包用 `npm run desktop:win` 构建，完整双端校验见 [Build NetLove](.github/workflows/build.yml)。
 
 ## AI / 维护者入口
 
@@ -40,10 +48,10 @@ Windows：`npm run desktop:win`。
 - 人物与故事：`docs/STORY.md`、`docs/CHARACTERS.md`。
 - 架构与状态：`docs/ARCHITECTURE.md`、`docs/STATUS.md`。
 - 跨仓制作：`docs/production/VN-WORKFLOW-R1.md`、`docs/production/SHARED-VN.md`。
-- 当前发行与机器证据：GitHub Release 与 `docs/production/`。
+- 当前发行变更见 [v1.1.1 版本记录](docs/releases/v1.1.1.md)，验证证据见 `docs/production/`。
 
 保持场景 / 台词 ID、`netlove-v1` 存档身份与项目专属素材来源。未实际执行的真人试听、实体设备或创作审读不能写成已通过。历史发布、共存复验和逐轮验收不要重新堆进 README。
 
 ## License
 
-代码与文本按仓库许可发布；字体、模型与声音来源保留各自许可和记录。
+代码与文本许可见 [LICENSE](LICENSE)。字体、模型与声音来源保留各自许可和记录。

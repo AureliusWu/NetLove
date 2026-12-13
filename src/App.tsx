@@ -327,7 +327,7 @@ export function App() {
     </main>}
     </div>
 
-    {panel && !confirm && <Dialog title={panelTitles[panel]} onClose={closePanel} wide={panel === 'characters' || panel === 'saves' || panel === 'memories' || panel === 'history'} subtitle={panel === 'saves' ? '在这里留住进度，也可以带到另一台设备。' : undefined}>
+    {panel && !confirm && <Dialog title={panelTitles[panel]} onClose={closePanel} focusBody={screen === 'game' && panel === 'help'} wide={panel === 'characters' || panel === 'saves' || panel === 'memories' || panel === 'history'} subtitle={panel === 'saves' ? '在这里留住进度，也可以带到另一台设备。' : undefined}>
       {panel === 'pwa' && <PwaPanel state={pwaState} />}
       {panel === 'help' && <PlayerHelp />}
       {panel === 'chapters' && <ChapterMenu begin={begin} load={load} />}

@@ -52,9 +52,12 @@ test('reading help preserves partial text and save bytes, then resumes at the sa
   const beforeSave = await page.evaluate(key => localStorage.getItem(`${key}:save:auto`), KEY);
   const opener = page.getByRole('button', { name: '游玩帮助', exact: true });
   await opener.click();
+  const dialog = page.getByRole('dialog', { name: '游玩帮助', exact: true });
+  await expect(dialog.locator('.dialog-body')).toBeFocused();
   await page.clock.runFor(60_000);
   await page.keyboard.press(' ');
   await page.keyboard.press('ArrowRight');
+  await expect(dialog).toBeVisible();
   await expect(text(page)).toHaveText(beforeText);
   await expect(page.locator('.game-screen')).toHaveAttribute('data-line', '0');
   expect(await page.evaluate(key => localStorage.getItem(`${key}:save:auto`), KEY)).toBe(beforeSave);
